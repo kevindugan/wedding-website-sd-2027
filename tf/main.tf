@@ -6,6 +6,10 @@ terraform {
       version = "7.45.0"
     }
   }
+  backend "gcs" {
+    bucket = "tf-statefiles-8c9as5"
+    prefix = "wedding-sd-state"
+  }
 }
 
 variable "project_id" {
@@ -32,6 +36,13 @@ resource "google_project_service" "secrets" {
   project                    = var.project_id
   service                    = "secretmanager.googleapis.com"
   disable_dependent_services = true
+}
+
+resource "google_service_account" "wedding-sheets-svc" {
+  account_id = "wedding-sheets-svc"
+  display_name = "WeddingSD Sheets Service Account"
+  description = "Accesses RSVP Data in Sheets"
+  project = var.project_id
 }
 
 resource "random_id" "bucket_prefix" {
