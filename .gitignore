@@ -5,6 +5,7 @@
 .terraform
 terraform.tfstate
 terraform.tfstate.backup
+credentials.json
 
 node_modules
 secret_file.txt

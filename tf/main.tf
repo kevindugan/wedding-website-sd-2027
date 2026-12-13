@@ -38,11 +38,38 @@ resource "google_project_service" "secrets" {
   disable_dependent_services = true
 }
 
+resource "google_project_service" "sheets" {
+  project                    = var.project_id
+  service                    = "sheets.googleapis.com"
+  disable_dependent_services = true
+}
+
+resource "google_project_service" "drive" {
+  project                    = var.project_id
+  service                    = "drive.googleapis.com"
+  disable_dependent_services = true
+}
+
+resource "google_project_service" "docs" {
+  project                    = var.project_id
+  service                    = "docs.googleapis.com"
+  disable_dependent_services = true
+}
+
 resource "google_service_account" "wedding-sheets-svc" {
   account_id = "wedding-sheets-svc"
   display_name = "WeddingSD Sheets Service Account"
   description = "Accesses RSVP Data in Sheets"
   project = var.project_id
+}
+
+resource "google_service_account_key" "sheets-svc-key" {
+  service_account_id = google_service_account.wedding-sheets-svc.name
+}
+
+resource "local_sensitive_file" "svc-key-file" {
+  content = base64decode(google_service_account_key.sheets-svc-key.private_key)
+  filename = "${path.module}/credentials.json"
 }
 
 resource "random_id" "bucket_prefix" {
