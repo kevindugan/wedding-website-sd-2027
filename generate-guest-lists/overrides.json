@@ -1,0 +1,37 @@
+{
+  "_help": {
+    "rsvp_family": "RSVP email -> family id (F + guest-list row of first member, e.g. F012) when it can't be matched automatically",
+    "name_map": "RSVP email -> {name as written on RSVP: guest-list sheet row}",
+    "extra_guests": "people not on the guest list; events from welcome_dinner, reception, brunch, park",
+    "event_changes": "per-person add/remove of events, by name as shown in output/guests.csv",
+    "age": "per-person age group; beats the RSVP counts. age is one of: adult, child (3-15), infant (under 3)",
+    "reviewed": "RSVP email -> note; marks a free-text answer as reviewed with no list changes needed",
+    "person_status": "family member not named on their RSVP -> status 'not attending' (stops flagging) or 'tbd' (stays in review)"
+  },
+  "person_status": {
+    "Phillip Moncrief": {"status": "not attending", "note": "confirmed not attending"},
+    "Dan Esposito": {"status": "not attending", "note": "confirmed not attending"},
+    "Adira Liu": {"status": "tbd", "note": "attendance not yet known"}
+  },
+  "rsvp_family": {},
+  "name_map": {
+    "p.s.lovepeyton@gmail.com": {"Kevin Staples": 159}
+  },
+  "extra_guests": [
+    {"rsvp": "kmesa26@gmail.com", "name": "Yaya", "age": "adult", "events": ["park"],
+     "note": "watching Hazel during the wedding (RSVP free text)"}
+  ],
+  "event_changes": [
+    {"rsvp": "kmesa26@gmail.com", "person": "Hazel Mesa McDonald", "remove": ["reception"],
+     "note": "with Yaya during the wedding; park ticket only"}
+  ],
+  "age": [
+    {"person": "Fiona Ritchie", "age": "child", "note": "will be 3 by the event"},
+    {"person": "David Krauskopf", "age": "child", "note": "confirmed"},
+    {"person": "Lydia Sharp", "age": "child", "note": "confirmed"},
+    {"person": "Felix Sharp", "age": "infant", "note": "confirmed"}
+  ],
+  "reviewed": {
+    "stevesabo94@gmail.com": "Ray attending 'homework situation permitting'; kept on all lists as tentative"
+  }
+}
