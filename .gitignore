@@ -9,3 +9,8 @@ credentials.json
 
 node_modules
 secret_file.txt
+
+# Firebase CLI (.firebaserc holds the project id)
+.firebase
+.firebaserc
+firebase-debug.log

@@ -5,6 +5,11 @@ terraform {
       source  = "hashicorp/google"
       version = "7.45.0"
     }
+    # Firebase resources are only available in the beta provider
+    google-beta = {
+      source  = "hashicorp/google-beta"
+      version = "7.45.0"
+    }
   }
   backend "gcs" {
     bucket = "tf-statefiles-8c9as5"
@@ -24,6 +29,14 @@ variable "project_region" {
 provider "google" {
   project = var.project_id
   region  = var.project_region
+}
+
+# Firebase APIs need a quota project when using user credentials
+provider "google-beta" {
+  project               = var.project_id
+  region                = var.project_region
+  billing_project       = var.project_id
+  user_project_override = true
 }
 
 resource "google_project_service" "compute" {

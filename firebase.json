@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "target": "wedding",
+    "public": "static-content",
+    "ignore": ["**/.*", "**/node_modules/**", "assets/js/encrypt.mjs"]
+  }
+}
