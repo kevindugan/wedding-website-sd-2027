@@ -1,5 +1,4 @@
-# Firebase Hosting: replaces the load balancer + bucket in main.tf, whose forwarding rule is billed
-# hourly regardless of traffic. Both run side by side until DNS has moved over (see README).
+# Firebase Hosting serves the static site, including the CDN and managed certificate
 
 resource "google_project_service" "firebase" {
   for_each = toset([
@@ -38,7 +37,7 @@ resource "google_firebase_hosting_custom_domain" "wedding" {
   site_id       = google_firebase_hosting_site.wedding.site_id
   custom_domain = "sandiegowedding.gigispot.net"
 
-  # DNS still points at the load balancer when this is created, so don't block on it
+  # DNS records can only be added after this is created, so don't block on it
   wait_dns_verification = false
 }
 
